@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Outer-product binary polynomial packing: exact width-sum frontier k^2+1, same encoder impossible",
+  "claim": "For every k>0, Contribution.result (core Lean 4.36, no imports) prices full cross-channel readout in GF(2) polynomial packing, the pair products u_i*v_j between two packed Keccak operands of which chi uses the adjacent ones. A scheme is given in basis form: p i and q j are the width-d1 and width-d2 binary-polynomial encodings of basis channels, and linear decoder functionals l i j applied to the convolution p i' * q j' give the Kronecker delta, i.e. one product recovers all k^2 ordered pair products. Proved: (1) every scheme has k*k+1 <= d1+d2, so equal widths d need 2*d >= k*k+1 and full cross-product readout admits none of the compression diagonal RMFE enjoys; (2) the floor is sharp, attained at d1=k*(k-1)+1, d2=k by monomial encoders X^(k*i) and X^j with decoder reading coefficient k*i+j; (3) for k>=2 no same-encoder scheme (p=q) exists at any width, because the product is symmetric while the ordered readout is not.",
+  "novelty": "Credited and open packing frontiers price diagonal readout (u_i*v_i, width about 1.6k), scalar dot/bilinear readout (width k or the rank), multi-dot readout, and masked chi cross-share readout. None prices recovery of all k^2 ordered cross-channel pair products from one binary polynomial product. This is a different structural family: the exact frontier is quadratic in k (width sum k^2+1, sharp), separating full cross-product readout from diagonal RMFE compression, and the same-encoder case is impossible at every width rather than merely wider. Keyword sweeps on 2026-12-14 found no outer-product/pairwise/tensor packing record among 423 credited slugs, 500 open PRs or 488 merged PRs.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving credited diagonal-rmfe-exact-width-k and scalar-dot-product-rmfe-exact-width-k",
+      "relationship": "Exact width k for diagonal and scalar dot-product readout from one product. This submission recovers all k^2 ordered pair products, not k diagonal products or one dot product, and the exact width sum is k^2+1."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving credited keccak-symmetric-bilinear-single-coefficient-rmfe-width; merged PR #927",
+      "relationship": "Single-coefficient scalar readout of a symmetric bilinear form, width k or k+1 by parity type. Here the readout is the full k-by-k outer product through arbitrary linear decoder functionals on all product coefficients."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #1213 different-encoder bilinear RMFE width is exactly the rank",
+      "relationship": "Scalar bilinear target with two encoders: both widths at least the rank. The outer product is k^2 simultaneous rank-one scalar targets sharing one product; the joint width-sum frontier k^2+1 is not the per-target rank law."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #896 multi-dot RMFE readout exact frontier",
+      "relationship": "t dot products from widths k and t*k, where the right operand carries t*k input bits. Here both operands carry k bits and the output is all k^2 pair products; the frontier is on the width sum d1+d2."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #875 asymmetric scalar-readout RMFE width frontier",
+      "relationship": "One dot product from one coefficient iff both widths at least k. This submission needs every ordered pair product, forcing d1+d2>=k^2+1, and adds same-encoder impossibility."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving credited masked-keccak-chi-cross-share-asymmetric-rmfe-frontier (merged PR #1050)",
+      "relationship": "Masked chi cross-share readout with exact width m and a symmetric-encoder impossibility for that masked target. This result is the unmasked all-pairs classification for general k: exact width-sum frontier plus impossibility for the ordered outer product itself."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving credited asymmetric-rmfe-width and asymmetric-packing-frontier",
+      "relationship": "Asymmetric widths for diagonal channel packing. Asymmetry here is between the two operands of a full outer-product readout, with a quadratic width-sum floor rather than a diagonal packing width."
+    }
+  ],
+  "research_direction": "GF(2) RMFE binary channel packing: exact frontiers for cross-channel pair-product readout between packed Keccak operands.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-14: research-branch tree listed all 423 research/submissions slugs (no outer/tensor/pairwise/bivariate slug); GitHub search API listed 500 open and 488 merged PR titles (keyword sweeps for outer, pairwise, tensor, bivariate, cross-channel: no outer-product packing hit; phrase search 'outer product' and 'tensor packing' total 0); no bricks file or directory exists in the main or research tree and code search for bricks returned 0. Nearest records are diagonal/scalar/multi-dot/masked-cross-share frontiers, distinguished in prior_art. Studio inspect/list confirmed admission open, contract 0x5c9f2B131E83bA4C9E55574289dD4bDCDDc61140, policy cd01845e, five enrolled milestones, none of which is this statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-outer-product-rmfe-width-sum-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-outer-product-rmfe-width-sum-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Stated the basis-form outer-product packing model core-only, proved the width-sum floor by a separating-functionals dimension argument, gave the sharp monomial construction and same-encoder impossibility, and verified locally with Lean 4.36.0 (axioms propext, Classical.choice, Quot.sound)."
+  },
+  "limitations": "Basis-form model for linear encoders and linear decoder functionals over GF(2); nonlinear encoders/decoders are not priced. The frontier is on the width sum d1+d2 and sharpness is witnessed at the extreme split (k*(k-1)+1, k); which intermediate splits attain the sum floor is not classified. This does not improve diagonal d*(k) packing or Keccak AND-gate bounds; it shows full cross-product readout cannot share diagonal RMFE compression. No EthLib Keccak definitions are imported; the Keccak link is the chi cross-term pair products between packed operands."
+}
