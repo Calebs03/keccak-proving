@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Toeplitz lag-band binary packing: exact width frontier d1,d2 >= k for every lag band, same encoder impossible",
+  "claim": "For every k>0 and lag band w<k, Contribution.result (encoders anchored as binary polynomials P i, Q j : Polynomial (ZMod 2), readout via Polynomial.coeff) prices Toeplitz lag readout in GF(2) polynomial packing: recovering every lagged correlation c_s = sum_i u_i*v_{i+s} for |s|<=w, the shifted diagonal ANDs between packed Keccak operands grouped by lag, from one product of two binary polynomial encodings of widths d1 and d2. A scheme is given in basis form: P i and Q j are the width-d1 and width-d2 polynomial encodings of basis channels (coefficients vanish at indices >= d1 resp. >= d2), and l t is a linear decoder functional on product coefficients for lag index t (lag t-w), evaluated as the double sum over coefficient positions a,b. Proved: (1) every scheme has k<=d1 and k<=d2 for every band w including w=0, so dropping outer lags buys no width on either side and the exact feasible region is the rectangle d1>=k, d2>=k (width sum frontier 2k); (2) widths d1=d2=k attain it for the full band by reversed monomial encoders X^i and X^(k-1-j) with decoder reading the single coefficient k-1+t-w; (3) for w>=1 and k>=2 no same-encoder scheme (p=q) exists at any width, because the product is symmetric while lag +1 and lag -1 readouts are not.",
+  "novelty": "Credited and open packing frontiers price diagonal readout (width about 1.6k same-encoder), scalar dot/bilinear readout, multi-dot readout, masked chi cross-share readout, cyclic cross-correlation (k cyclic lags), and full outer-product readout (width sum k^2+1, our PR #1275). None prices the acyclic Toeplitz lag-band readout: all 2w+1 lagged correlations grouped by lag. The exact frontier is a rectangle, not a tradeoff curve: both widths are at least k for every band, so partial lag readout already forces full width on both sides, and the same-encoder case is impossible once the band contains lag 1. Keyword sweeps on 2026-12-14 found no toeplitz/lag/band/tridiagonal/acyclic record among 424 credited slugs; open/merged PR search found no toeplitz, band, tridiagonal or acyclic-correlation result (nearest is cyclic cross-correlation, open PR #1264).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #1264 cyclic cross-correlation RMFE width is exactly k",
+      "relationship": "Cyclic lags: k lag readouts with wraparound, per-side width k. This submission prices acyclic Toeplitz lag bands of every width w<k (2w+1 lags, no wraparound), proves the exact feasible region d1>=k and d2>=k with no asymmetric tradeoff, and adds same-encoder impossibility for w>=1."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #1275 outer-product RMFE width-sum frontier k^2+1 (ours)",
+      "relationship": "Full ordered pair-product readout, width sum k^2+1. Lag readout groups pair products by lag into 2w+1 correlations; its frontier is the rectangle d1,d2>=k, separating grouped Toeplitz readout from both diagonal compression and outer-product quadratic cost."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving credited diagonal-rmfe-exact-width-k and asymmetric-rmfe-width / asymmetric-packing-frontier",
+      "relationship": "Diagonal coordinate products: same-operand square width k, two-operand asymmetric widths with k log k law at one side k. Here the readout is every lagged correlation in a band; the diagonal lag forces both sides to be bases, so no asymmetric width tradeoff exists at all."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving credited scalar-dot-product-rmfe-exact-width-k; open PR #896 multi-dot RMFE readout exact frontier",
+      "relationship": "One or t scalar dot products. Lag readout is 2w+1 simultaneous Toeplitz correlations sharing one product, with an exact width region and same-encoder impossibility, not a per-target rank law."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving credited masked-keccak-chi-cross-share-asymmetric-rmfe-frontier (merged PR #1050)",
+      "relationship": "Masked chi cross-share readout with symmetric-encoder impossibility for that masked target. This result is the unmasked lag-band classification for general k and w: exact rectangle frontier plus impossibility from lag asymmetry."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #1243 cyclic-convolution RMFE even-width floor d>=2k",
+      "relationship": "Cyclic convolution readout in the quotient ring. Toeplitz lag readout is acyclic, grouped by lag rather than by cyclic coefficient, and the frontier is per-side k with sharp reversed-monomial construction."
+    }
+  ],
+  "research_direction": "GF(2) RMFE binary channel packing: exact frontiers for lagged cross-channel correlation readout between packed Keccak operands",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-14: research-branch tree listed all 424 research/submissions slugs (no toeplitz/lag/band/tridiagonal/acyclic/correlation hits; cross only masked chi cross-share); main+research trees have no bricks index and code search for bricks returned 0; GitHub search open+merged PRs for toeplitz/band/tridiagonal/acyclic correlation returned 0, nearest cyclic cross-correlation open PR #1264 and cyclic convolution open PR #1243."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-toeplitz-lag-band-rmfe-width-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-toeplitz-lag-band-rmfe-width-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Stated the basis-form Toeplitz lag-band packing model core-only, proved both width floors by separating functionals from the diagonal lag, gave the sharp reversed-monomial construction, and proved same-encoder impossibility from product symmetry."
+  },
+  "limitations": "Basis-form model for linear encoders and linear decoder functionals over GF(2); nonlinear encoders/decoders and cyclic (wraparound) lag readout are not priced. The frontier is exact for every lag band w<k simultaneously; extremal scheme classification at d1=d2=k is not claimed."
+}
