@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact one-lie query frontier of EthLib Keccak chi bit: adaptive seven, nonadaptive nine",
+  "claim": "Anchored in the pinned EthLib chi (EthLib@212d502f, EthLib.Cryptography.Hash.Keccak), Contribution.result proves (chi W).a0 = W.a0 ^^^ (~~~W.a1 &&& W.a2) for every state W, and the exact one-lie query frontier of the corresponding chi output bit c x = x0 xor ((not x1) and x2), where x0,x1,x2 are the three input bits the bit depends on. A query strategy is a decision tree T (leaf answer, or query one of the three bits and branch on the answer); dep is its depth; li counts answers along the taken path that differ from the queried input bit; Ok 1 t means t outputs c x for every x and every answer oracle with at most one lying answer on the taken path; NA t q means t asks exactly the fixed query sequence q on every path. Adaptively, seven queries are necessary and sufficient: some depth-7 tree is Ok 1 and every Ok 1 tree has depth at least 7, although the volume bound alone gives only five. Nonadaptively, nine queries are necessary and sufficient: some length-9 fixed sequence (each bit three times) has an Ok 1 tree, and every nonadaptive Ok 1 tree asks at least nine queries. So one adversarially lying readout answer raises the exact query cost of a chi bit from three truthful queries to seven adaptive or nine nonadaptive, a strict adaptivity separation for fault-tolerant chi readout.",
+  "novelty": "The lying-oracle model is the new content: no credited slug and no open, merged or closed PR in the keccak-proving track treats Ulam searching with lies for a chi bit (live searches for Ulam, lying oracle, one-lie and fault-tolerant readout return no such work). Truthful decision-tree depth for chi components (closed #1901, singleton depth three), randomized query complexity at error 1/3 (closed #2606, #2693) and parity-query depth (closed #2174) all assume truthful answers or probabilistic error, not one adversarial lie with exact recovery. The exact values seven adaptive and nine nonadaptive, with matching adversary lower bounds, are not determined by those results: adaptivity saves exactly two queries against a lying oracle, and the adaptive bound beats the volume bound by two.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #1901 chi component decision-tree depth",
+      "relationship": "Truthful decision-tree depth of chi components (singleton mask depth three). Here answers may lie once adversarially and recovery must be exact, raising the singleton chi bit cost to seven adaptive and nine nonadaptive queries."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2606 randomized-query frontier of chi bit",
+      "relationship": "Randomized queries with error probability 1/3 (two queries). Here there is no randomness and no tolerated error: one answer may be adversarially false and the output must always be correct, costing seven adaptive queries."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2693 randomized query complexity of chi components",
+      "relationship": "Bounded-error randomized query counts by mask type. The present frontier is deterministic exact recovery against a lying oracle, a different oracle model with different exact values."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2174 chi component parity-query depth",
+      "relationship": "Truthful parity queries. Here queries are single input bits but one answer may lie; the separation proved is adaptive versus nonadaptive under lies, not parity versus bit queries."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2696 decision-tree frontier of chi row",
+      "relationship": "Truthful depth five to determine a whole chi row. Here a single chi output bit under one lying answer already needs depth seven, and nine without adaptivity."
+    }
+  ],
+  "research_direction": "Keccak chi readout query complexity under a lying oracle (Ulam searching with lies)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak at 212d502f (chi, State)",
+        "relationship": "Pinned definition the root statement anchors in via the chi a0 lane equation; the one-lie query frontier is proved for the corresponding chi row-bit formula.",
+        "priority_evidence": "Policy v7 keccak-proving library table pins EthLib@212d502f; chi and State are in EthLib/Cryptography/Hash/Keccak.lean at that commit, and the chi a0 lane equation there is identical to the local compile.",
+        "authors": [
+          "ethereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Exact Ulam one-lie query frontier for a chi output bit; closest work is truthful decision-tree, randomized-query and parity-query depth (closed #1901, #2606, #2693, #2174, #2696), distinguished in prior_art. Adaptive seven versus nonadaptive nine is the new exact separation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-one-lie-query-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-one-lie-query-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact one-lie query frontier for the EthLib Keccak chi bit (adaptive depth seven, nonadaptive length nine), with explicit strategy, belief-state adversary lower bounds and a pair-ambiguity nonadaptive lower bound, anchored to the EthLib chi lane equation."
+  },
+  "limitations": "Queries are restricted to the three input bits the chi output bit depends on; querying other row bits, two or more lies, whole-row or full-round readout, and randomized strategies are not classified. The EthLib anchor is the a0 lane equation, and c is the corresponding row-bit formula."
+}
