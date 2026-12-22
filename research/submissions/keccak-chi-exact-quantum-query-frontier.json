@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact quantum query frontier of EthLib Keccak chi bit: one query impossible, two suffice",
+  "claim": "Anchored in the pinned EthLib chi (EthLib@212d502f, EthLib.Cryptography.Hash.Keccak), Contribution.result proves (chi W).a0 = W.a0 ^^^ (~~~W.a1 &&& W.a2) for every state W, and the exact quantum query frontier of the corresponding chi output bit c x = x0 xor ((not x1) and x2), where x0,x1,x2 are the three input bits the bit depends on. A query is the standard phase oracle: an amplitude psi(i,b,j) (query index i, target bit b, workspace j) acquires phase (-1)^(b*x_i); exactness is cross-class orthogonality of the resulting states, which is exactly the existence of a projective measurement deciding c with certainty (normalization is irrelevant). One query never suffices, for any workspace dimension: each coordinate i is sensitive at some input (flipping only x_i flips c), and orthogonality across such a pair forces the query weight on coordinate i, sum_j |psi(i,1,j)|^2, to be exactly half the total weight; all three coordinates would need half the total weight each, which is impossible. Two queries always suffice: the first query superposes indices 1 and 2 and its measurement decides whether x1 = x2 exactly; on the equal branch c = x0, decided by a Deutsch-style second query on index 0, and on the unequal branch c = x0 xor x2, decided by a second query superposing indices 0 and 2. So the exact quantum query complexity of a chi bit is two: strictly below the three truthful classical queries it needs, and strictly above the one query its degree-two polynomial might suggest.",
+  "novelty": "The exact quantum query model is the new content: no open, merged or closed PR in the keccak-proving track treats exact quantum query complexity of a chi bit (live searches for quantum query, Deutsch and phase oracle return only Grover preimage work). Truthful decision-tree depth (closed #1901), randomized query complexity at bounded error (closed #2693), parity queries (closed #1291) and the one-lie lying oracle (open #3311) are classical or bounded-error models. The exact value two, with a weight-counting impossibility proof for one query at arbitrary workspace dimension and an explicit two-query algorithm with an intermediate measurement, is not determined by those results: exact quantum queries beat classical queries for chi by exactly one, and the sensitivity-three weight argument shows no workspace enlargement can close the gap to one.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #1399 exact Grover quantum query frontier for Keccak-256 preimage",
+      "relationship": "Bounded-error Grover search over the keccak256 preimage fiber. Here the oracle is the three input bits of one chi output bit and recovery must be exact with certainty; the frontier is one query impossible, two sufficient."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #3311 exact one-lie query frontier of EthLib Keccak chi bit",
+      "relationship": "Classical queries with one adversarially lying answer (adaptive seven, nonadaptive nine). Here answers are truthful but queries are quantum superpositions and the output must be exact; the cost is two."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2693 randomized query complexity of Keccak chi components",
+      "relationship": "Classical randomized queries with bounded error. Here there is no tolerated error: the quantum algorithm decides c with certainty in two queries and one query cannot."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #1901 chi component decision-tree depth",
+      "relationship": "Truthful classical decision-tree depth (singleton chi bit depth three). The exact quantum query complexity proved here is two, a strict quantum-classical separation for the same bit."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #1291 Keccak chi row parity-query depth",
+      "relationship": "Classical parity queries. Here queries are phase-oracle queries in superposition over single input bits, with an intermediate projective measurement; no parity oracle is used."
+    }
+  ],
+  "research_direction": "Exact quantum query complexity of the Keccak chi bit (phase oracle, projective measurement)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak at 212d502f (chi, State)",
+        "relationship": "Pinned definition the root statement anchors in via the chi a0 lane equation; the exact quantum query frontier is proved for the corresponding chi row-bit formula.",
+        "priority_evidence": "Policy v7 keccak-proving library table pins EthLib@212d502f; chi and State are in EthLib/Cryptography/Hash/Keccak.lean at that commit, and the chi a0 lane equation there is identical to the local compile.",
+        "authors": [
+          "ethereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Exact quantum query frontier for a chi output bit; closest work is Grover preimage search (closed #1399), the classical one-lie oracle (open #3311), randomized query and truthful decision-tree depth (closed #2693, #1901), distinguished in prior_art. One query impossible at any workspace dimension versus two sufficient is the new exact separation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-exact-quantum-query-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-exact-quantum-query-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact quantum query frontier of the EthLib Keccak chi bit (one query impossible at any workspace dimension by a sensitivity weight argument, two queries sufficient by an equality-branch Deutsch-style algorithm), anchored to the EthLib chi lane equation."
+  },
+  "limitations": "Queries are restricted to the three input bits the chi output bit depends on, in the standard phase-oracle model with projective measurement; bounded-error quantum algorithms, whole-row or full-round readout, and queries to other row bits are not classified. The EthLib anchor is the a0 lane equation, and c is the corresponding row-bit formula."
+}
