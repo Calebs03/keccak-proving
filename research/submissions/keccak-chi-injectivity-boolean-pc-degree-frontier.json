@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact Boolean polynomial-calculus degree five for Keccak chi row injectivity, four impossible",
+  "claim": "Anchored in the pinned EthLib chi (EthLib@212d502f, EthLib.Cryptography.Hash.Keccak), Contribution.result is anchored on the pinned chi lane equation (chi W).a0 = W.a0 ^^^ (~~~W.a1 &&& W.a2) for every state W, taken as its anchoring hypothesis, and proves the exact Boolean polynomial-calculus (Macaulay) degree frontier for injectivity of the corresponding chi row chi_i(x) = x_i xor x_{i+2} xor x_{i+1} x_{i+2} over GF(2). The refutation system has ten variables x0..x4 and x0'..x4', six axioms: the five output equalities chi_i(x) = chi_i(x') and x0 xor x0' = 1. A degree-d refutation is a GF(2) combination of squarefree monomial multiples of the axioms, each product of total degree at most d (Boolean PC with the field equations x_j^2 = x_j quotiented out), equal to the constant monomial 1. Degree five suffices, by an explicit 259-row certificate, and degree four never suffices, by an explicit dual functional: 113 monomials meeting every row of degree at most four in even parity while meeting the constant monomial once. Hence PCdeg d holds iff 5 <= d: certifying chi row injectivity by Boolean polynomial calculus needs degree exactly five, one more than the quadratic axioms suggest and one more than the degree-four refutation that exists over fields of characteristic not two.",
+  "novelty": "The exact refutation degree of the two-copy injectivity system is the new content: live searches for polynomial calculus, resolution refutation, PC degree and refutation degree in the keccak-proving track return no chi result, and Macaulay/XL work there (closed #2288) computes linearization ranks for inverting one chi row, not the degree needed to refute two colliding rows. The value five is sharp on both sides with explicit certificates: a 259-row degree-five combination and a 113-monomial dual functional killing every degree-at-most-four row. The characteristic-two gap is essential: over fields of characteristic not two the same system refutes at degree four, so the extra degree is a genuinely Boolean phenomenon of the chi equations, not a generic Macaulay rank count.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2288 exact Macaulay/XL linearization frontier for Keccak chi inversion",
+      "relationship": "Linearization ranks (degree 2 rank 5 of 16, degree 3 rank 25 of 26) for solving one chi row from its output. Here the system is two rows with equal outputs and x0 != x0', and the invariant is the exact refutation degree five, with a dual-functional lower bound at degree four."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #2501 exact fiber classification of the generalized Keccak chi ring",
+      "relationship": "Semantic fiber classification: chi ring bijective iff odd length, fibers at most three. Here injectivity at width five is certified inside Boolean polynomial calculus and the exact proof degree is five; no fiber census is claimed."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving open PR #644 Keccak chi row permutation is a bijection",
+      "relationship": "Bijectivity of the chi row as a permutation. Here the same injectivity fact is measured by algebraic proof complexity: degree four refutations do not exist even though the statement is true, and degree five is exact."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving closed PR #1003 cubic functions on the Keccak chi graph span everything",
+      "relationship": "Span of cubic monomials on the chi graph (176 monomials, dimension 32). Here monomial multiples of the two-copy equality axioms are spanned up to a degree cap and the constant monomial first enters at degree five, certified by a dual functional at degree four."
+    }
+  ],
+  "research_direction": "Exact Boolean polynomial-calculus refutation degree for Keccak chi row injectivity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak at 212d502f (chi, State)",
+        "relationship": "Pinned definition the root statement anchors in via the chi a0 lane equation; the PC degree frontier is proved for the corresponding chi row formula chi_i = x_i xor x_{i+2} xor x_{i+1} x_{i+2}.",
+        "priority_evidence": "Policy v7 keccak-proving library table pins EthLib@212d502f; chi and State are in EthLib/Cryptography/Hash/Keccak.lean at that commit, and the chi a0 lane equation there is identical to the local compile.",
+        "authors": [
+          "ethereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Exact Boolean-PC refutation degree for chi row injectivity; closest work is Macaulay/XL inversion ranks (closed #2288), chi ring fiber classification (closed #2501), chi bijectivity (open #644) and cubic graph span (closed #1003), distinguished in prior_art. Degree five versus four, with explicit primal and dual certificates, is the new exact frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-injectivity-boolean-pc-degree-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-injectivity-boolean-pc-degree-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact Boolean polynomial-calculus degree frontier for Keccak chi row injectivity: computed the degree-five Macaulay refutation certificate (259 rows) and the degree-four dual functional (113 monomials), formalized both in Lean anchored to the pinned EthLib chi lane equation, and proved PCdeg d iff 5 <= d."
+  },
+  "limitations": "The degree is for Boolean polynomial calculus over GF(2) with squarefree monomials (field equations quotiented out) and the Macaulay span formulation: combinations of monomial multiples of the six axioms with each product degree at most d. It is not a resolution, Frege, or characteristic-not-two PC bound; over fields of characteristic not two degree four already refutes the system. The certificates are explicit finite lists verified by kernel computation; no claim is made about refutation size, the full 1600-bit layer, or more than one chi row."
+}
